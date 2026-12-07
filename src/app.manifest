@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
+  <assemblyIdentity version="1.0.0.0" name="ChatGPTProxyLauncher.app" type="win32" />
+  <description>ChatGPT Proxy Launcher</description>
+
+  <!-- 不请求管理员权限：只改 HKCU 当前用户代理，无需提权 -->
+  <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3">
+    <security>
+      <requestedPrivileges>
+        <requestedExecutionLevel level="asInvoker" uiAccess="false" />
+      </requestedPrivileges>
+    </security>
+  </trustInfo>
+
+  <!--
+    DPI 感知：只声明系统级 dpiAware（true），不声明 PerMonitorV2。
+    原因：.NET Framework 的 WinForms 要正确支持 PerMonitorV2 需要额外的
+    app.config 配置，否则在 150% 缩放下可能模糊或控件错位。
+    系统级感知配合窗体的手动 DPI 换算（AutoScaleMode = None + P()/S()/F() 缩放）
+    已能正确适配单显示器缩放。
+  -->
+  <application xmlns="urn:schemas-microsoft-com:asm.v3">
+    <windowsSettings>
+      <dpiAware xmlns="http://schemas.microsoft.com/SMI/2005/WindowsSettings">true</dpiAware>
+    </windowsSettings>
+  </application>
+</assembly>

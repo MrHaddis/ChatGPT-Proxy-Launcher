@@ -1,0 +1,56 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    目标框架选 net48（.NET Framework 4.8）而不是 net8.0-windows，原因：
+      1. Windows 10/11 自带 .NET Framework 4.8，编译出的 exe 可以拷到任何机器直接运行，
+         不需要对方安装 .NET 8 Desktop Runtime。
+      2. 源码本来就是按 .NET Framework 写的（用到了 System.Web.Script.Serialization、
+         Microsoft.Win32.Registry、HttpWebRequest），零改动即可编译。
+      3. 产物只有几百 KB，不是自包含 net8.0 的 70 MB。
+
+    Microsoft.NETFramework.ReferenceAssemblies 是编译期用的引用程序集包，
+    只在构建机上需要，不会被打进 exe（PrivateAssets="all"）。
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>ChatGPT Proxy Launcher</AssemblyName>
+    <RootNamespace>ChatGPTProxyLauncher</RootNamespace>
+    <PlatformTarget>x64</PlatformTarget>
+    <Optimize>true</Optimize>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <DebugType>none</DebugType>
+    <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <NoWarn>CS1591</NoWarn>
+  </PropertyGroup>
+
+  <!-- 显式引用：net48 下这些程序集不在默认引用列表里 -->
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="Microsoft.CSharp" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!--
+    源码全部是手写的三个文件，不需要 SDK 的隐式 using / nullable。
+    保留 C# 5 兼容写法即可（默认 LangVersion 7.3 是超集，不会报错）。
+  -->
+  <PropertyGroup>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+
+</Project>

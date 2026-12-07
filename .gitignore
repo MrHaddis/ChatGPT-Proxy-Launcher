@@ -1,0 +1,6 @@
+# 编译产物（由 build-exe.bat 重新生成）
+src/bin/
+src/obj/
+
+# 运行时数据
+*.log
