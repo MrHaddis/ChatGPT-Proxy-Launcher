@@ -6,6 +6,7 @@
   <a href="https://github.com/MrHaddis/ChatGPT-Proxy-Launcher/releases/latest"><img alt="Download Latest" src="https://img.shields.io/badge/Download-Latest-00b894?style=for-the-badge"></a>
   <img alt="Windows 10 / 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?style=for-the-badge">
   <img alt=".NET Framework 4.8" src="https://img.shields.io/badge/.NET-4.8-512BD4?style=for-the-badge">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge"></a>
 </p>
 
 <p align="center"><a href="https://github.com/MrHaddis/ChatGPT-Proxy-Launcher/releases/latest"><strong>⬇️ 点击下载最新版 EXE</strong></a></p>
@@ -168,4 +169,4 @@ build-exe.bat
 
 ## 开源协议
 
-本项目目前**未附带许可证文件**。如需开源分发，请自行选择并添加 `LICENSE`（推荐 MIT 或 Apache-2.0），否则默认保留所有权利。
+本项目基于 [MIT License](LICENSE) 开源 —— 你可以自由使用、修改和分发，保留版权声明即可。
