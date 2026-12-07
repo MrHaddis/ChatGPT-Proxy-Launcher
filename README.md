@@ -1,21 +1,14 @@
-# ChatGPT Proxy Launcher
+<h1 align="center">ChatGPT Proxy Launcher</h1>
 
-Windows 下 ChatGPT 一键代理启动工具，让 ChatGPT 和 Codex 轻松使用本地代理。
-
-<p align="center">
-  <a href="https://github.com/MrHaddis/ChatGPT-Proxy-Launcher/releases/latest">
-    <img src="https://img.shields.io/github/v/release/MrHaddis/ChatGPT-Proxy-Launcher?style=for-the-badge&label=下载最新版" alt="Latest Release">
-  </a>
-  <a href="https://github.com/MrHaddis/ChatGPT-Proxy-Launcher/releases/latest">
-    <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-blue?style=for-the-badge" alt="Windows 10/11">
-  </a>
-</p>
+<p align="center">Windows 下 ChatGPT 一键代理启动工具，让 ChatGPT 和 Codex 轻松使用本地代理。</p>
 
 <p align="center">
-  <a href="https://github.com/MrHaddis/ChatGPT-Proxy-Launcher/releases/latest">
-    <strong>⬇️ 点击下载最新版 EXE</strong>
-  </a>
+  <a href="https://github.com/MrHaddis/ChatGPT-Proxy-Launcher/releases/latest"><img alt="Download Latest" src="https://img.shields.io/badge/Download-Latest-00b894?style=for-the-badge"></a>
+  <img alt="Windows 10 / 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?style=for-the-badge">
+  <img alt=".NET Framework 4.8" src="https://img.shields.io/badge/.NET-4.8-512BD4?style=for-the-badge">
 </p>
+
+<p align="center"><a href="https://github.com/MrHaddis/ChatGPT-Proxy-Launcher/releases/latest"><strong>⬇️ 点击下载最新版 EXE</strong></a></p>
 
 ![主界面](docs/screenshots/main.png)
 
