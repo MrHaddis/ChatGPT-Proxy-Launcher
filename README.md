@@ -1,6 +1,21 @@
 # ChatGPT Proxy Launcher
 
-> Windows 版 ChatGPT 一键代理启动工具：通过 Clash Verge / Clash Verge Rev 配置本地 HTTP 代理，自动设置 Windows 系统代理并启动 ChatGPT，同时支持 Codex 系统代理配置与原代理恢复。
+Windows 下 ChatGPT 一键代理启动工具，让 ChatGPT 和 Codex 轻松使用本地代理。
+
+<p align="center">
+  <a href="https://github.com/MrHaddis/ChatGPT-Proxy-Launcher/releases/latest">
+    <img src="https://img.shields.io/github/v/release/MrHaddis/ChatGPT-Proxy-Launcher?style=for-the-badge&label=下载最新版" alt="Latest Release">
+  </a>
+  <a href="https://github.com/MrHaddis/ChatGPT-Proxy-Launcher/releases/latest">
+    <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-blue?style=for-the-badge" alt="Windows 10/11">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/MrHaddis/ChatGPT-Proxy-Launcher/releases/latest">
+    <strong>⬇️ 点击下载最新版 EXE</strong>
+  </a>
+</p>
 
 ![主界面](docs/screenshots/main.png)
 
