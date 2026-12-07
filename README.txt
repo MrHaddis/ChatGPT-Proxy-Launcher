@@ -66,6 +66,31 @@ exe 版与 PowerShell 版功能完全一致，且共用同一份数据文件（�
 %LOCALAPPDATA%\ChatGPTProxyLauncher\internet-settings-backup.json
 %LOCALAPPDATA%\ChatGPTProxyLauncher\endpoint.json（记住上次的端口/地址）
 
+【代理与流量关系】
+一键启动后的链路：程序先把流量交给本地 Clash，再由 Clash 决定直连还是走节点。
+
+  遵循系统代理的程序（ChatGPT / 浏览器 / Codex 等）
+        -> 系统代理 127.0.0.1:7890
+        -> 本地 Clash Verge Rev
+        -> 按 Clash 的「模式」处理：
+           规则模式：命中 DIRECT 的直连；命中代理规则的（OpenAI、Google 等）走节点
+           全局模式：所有流量都走节点
+           直连模式：所有流量都直连（等于没用代理）
+
+要点：
+- 启动器只负责把「当前 Windows 用户」的系统代理指向 Clash 的混合端口；
+  哪些走代理、哪些直连，由 Clash 按规则决定。
+- 分流依据是「域名/规则」，不是「应用」：浏览器访问 google.com 时，
+  只要规则判它走代理，它也会从节点出去，不会因为「不是 ChatGPT」就直连。
+- 不遵循系统代理的程序（自带代理设置的、或根本不读系统代理的）不会进 Clash，
+  照常直连；同一台电脑上的其他 Windows 用户也不受影响（改的是当前用户的 HKCU）。
+- 系统代理只覆盖 HTTP/HTTPS，不配置 SOCKS；走 SOCKS 的程序需要自行设置。
+- 生命周期：系统代理写进注册表后是持久的——
+  · 关闭启动器 exe 不会自动恢复系统代理，代理继续有效（只要 Clash 还开着）；
+  · 要取消代理，点「一键恢复原代理」，或手动改回系统设置；
+  · 只要系统代理还指向 Clash，Clash 就必须保持运行；Clash 一关，
+    遵循系统代理的程序会连不上网。
+
 【注意事项】
 - 「一键启动」会同时改两处：
   ① 当前 Windows 用户的系统代理（HKCU 的 Internet Settings）：
