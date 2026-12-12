@@ -519,7 +519,7 @@ namespace ChatGPTProxyLauncher
 
         // ---- 输入 / 操作控件
         private TextBox _txtHost, _txtPort;
-        private NeonButton _btnLaunch, _btnRestore, _btnRefresh, _btnProbe, _btnLog, _btnFolder;
+        private NeonButton _btnLaunch, _btnRestore, _btnRefresh, _btnProbe, _btnLog, _btnFolder, _btnKill;
         private NeonCheckBox _chkAuto, _chkClose;
         private Label _lblMsg;
         private HeaderPanel _header;
@@ -856,12 +856,16 @@ namespace ChatGPTProxyLauncher
             _btnLaunch = MakeNeonButton("⚡   一键启动 ChatGPT   ·   设置代理并启动", 18, 334, 584, 46, true);
             _btnLaunch.Click += OnLaunchClick;
 
-            _btnRestore = MakeNeonButton("恢复原代理", 18, 390, 284, 36, false);
+            _btnRestore = MakeNeonButton("恢复原代理", 18, 390, 186, 36, false);
             _btnRestore.Danger = true;
             _btnRestore.Click += OnRestoreClick;
 
-            _btnProbe = MakeNeonButton("连通性测试", 318, 390, 284, 36, false);
+            _btnProbe = MakeNeonButton("连通性测试", 214, 390, 186, 36, false);
             _btnProbe.Click += OnProbeClick;
+
+            _btnKill = MakeNeonButton("关闭 ChatGPT", 410, 390, 192, 36, false);
+            _btnKill.Danger = true;
+            _btnKill.Click += OnKillClick;
 
             _btnRefresh = MakeNeonButton("刷新状态", 18, 434, 186, 32, false);
             _btnRefresh.Click += OnRefreshClick;
@@ -944,6 +948,7 @@ namespace ChatGPTProxyLauncher
             _btnRestore.Enabled = !busy;
             _btnRefresh.Enabled = !busy;
             _btnProbe.Enabled = !busy;
+            _btnKill.Enabled = !busy;
             _lblMsg.Text = message ?? "";
             _lblMsg.ForeColor = ColMuted;
             Application.DoEvents();
@@ -1256,6 +1261,52 @@ namespace ChatGPTProxyLauncher
                         MessageBoxButtons.OK, MessageBoxIcon.Information);
                 });
             }, new object[] { host, port });
+        }
+
+        private void OnKillClick(object sender, EventArgs e)
+        {
+            if (_busy) return;
+            DialogResult r = MessageBox.Show(this,
+                "将结束所有正在运行的 ChatGPT 桌面客户端进程。\r\n\r\n确定吗？",
+                "关闭 ChatGPT", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+            if (r != DialogResult.Yes) return;
+
+            string host;
+            int port;
+            bool haveEndpoint = TryReadEndpointSilent(out host, out port);
+
+            SetBusy(true, "正在关闭 ChatGPT…");
+            ThreadPool.QueueUserWorkItem(delegate(object state)
+            {
+                object[] args = (object[])state;
+                string h = (string)args[0];
+                int p = (int)args[1];
+                bool ok = (bool)args[2];
+
+                int killed = 0;
+                string err = null;
+                try { killed = Engine.KillChatGPT(); }
+                catch (Exception ex) { err = ex.Message; }
+
+                ProxyStatus st = null;
+                if (ok) { try { st = Engine.GetStatus(h, p); } catch { } }
+
+                SafeInvoke(delegate
+                {
+                    UpdateLogBox();
+                    if (st != null) ApplyStatus(st);
+                    if (err != null)
+                    {
+                        SetBusy(false, "关闭失败");
+                        _lblMsg.ForeColor = ColRed;
+                        MessageBox.Show(this, "关闭失败：\r\n\r\n" + err, Text,
+                            MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        return;
+                    }
+                    if (killed > 0) SetBusy(false, "已关闭 ChatGPT（" + killed + " 个进程）");
+                    else SetBusy(false, "没有找到正在运行的 ChatGPT");
+                });
+            }, new object[] { host, port, haveEndpoint });
         }
 
         private void OnLogClick(object sender, EventArgs e)

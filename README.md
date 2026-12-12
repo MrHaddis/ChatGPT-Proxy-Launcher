@@ -29,6 +29,7 @@
   - 原始代理备份是否存在
 - **一键启动**：检测端口 → 备份原设置（仅首次）→ 设系统代理 → 通知 WinINET → 写 Codex 配置 → 启动 ChatGPT
 - **一键恢复**：还原 `ProxyEnable` / `ProxyServer` / `ProxyOverride`
+- **一键关闭 ChatGPT**：结束正在运行的 ChatGPT 桌面客户端进程（只针对 ChatGPT，不影响启动器本身和其他程序）
 - **连通性测试**：通过代理访问 `google.com/generate_204` 与 `chatgpt.com`，显示状态码和耗时
 - **端口/地址可改**，自动记忆到 `%LOCALAPPDATA%\ChatGPTProxyLauncher\endpoint.json`
 - **无黑窗**：exe 版直接双击；PowerShell 版由 VBS 隐藏窗口启动

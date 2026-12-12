@@ -571,6 +571,37 @@ namespace ChatGPTProxyLauncher
             return false;
         }
 
+        /// <summary>结束正在运行的 ChatGPT 桌面客户端进程，返回结束的进程数。</summary>
+        internal static int KillChatGPT()
+        {
+            int killed = 0;
+            int selfPid = Process.GetCurrentProcess().Id;
+            foreach (Process p in Process.GetProcesses())
+            {
+                try
+                {
+                    if (p.Id == selfPid) continue;
+                    string n = p.ProcessName;
+                    if (string.IsNullOrEmpty(n)) continue;
+                    // 只针对 ChatGPT 客户端：名字含 ChatGPT，排除启动器自身（名字含 Proxy / Launcher）
+                    if (n.IndexOf("ChatGPT", StringComparison.OrdinalIgnoreCase) < 0) continue;
+                    if (n.IndexOf("Proxy", StringComparison.OrdinalIgnoreCase) >= 0) continue;
+                    if (n.IndexOf("Launcher", StringComparison.OrdinalIgnoreCase) >= 0) continue;
+
+                    try { if (p.CloseMainWindow()) p.WaitForExit(2000); }
+                    catch { }
+                    if (!p.HasExited)
+                    {
+                        try { p.Kill(); } catch { }
+                    }
+                    killed++;
+                    Log("Closed ChatGPT client process: " + n + " (PID " + p.Id + ").");
+                }
+                catch { }
+            }
+            return killed;
+        }
+
         internal static void StartApp(string appId)
         {
             ProcessStartInfo psi = new ProcessStartInfo("explorer.exe", "shell:AppsFolder\\" + appId);
